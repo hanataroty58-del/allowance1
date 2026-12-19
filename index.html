@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Allowance</title>
+<style>
+:root{
+ --primary:#6256d9;--light:#f3f2ff;--bg:#f6f7fb;
+ --text:#24243b;--muted:#85869a;--border:#e9e9f0;
+ --green:#159765;--red:#d94d61;--gold:#e5ad42;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{height:72px;background:white;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.logo{font-size:23px;font-weight:800;color:var(--primary)}
+.logo span{color:#292943}
+.container{max-width:1150px;margin:35px auto;padding:20px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+h1{font-size:30px;margin:10px 0}
+h2{font-size:20px}
+button.primary{background:var(--primary);color:white;border:0;
+ padding:12px 18px;border-radius:10px}
+button.secondary{background:var(--light);color:var(--primary);
+ border:0;padding:11px 16px;border-radius:10px}
+button.danger{background:#fff0f1;color:var(--red);
+ border:0;padding:10px 14px;border-radius:9px}
+button.success{background:#e8f8f0;color:var(--green);
+ border:0;padding:10px 14px;border-radius:9px}
+input,select{width:100%;padding:13px;border:1px solid var(--border);
+ border-radius:9px;background:white;outline:none;margin:7px 0 14px}
+input:focus,select:focus{border-color:var(--primary)}
+label{font-size:13px;font-weight:600}
+.panel{background:white;padding:22px;border:1px solid var(--border);
+ border-radius:16px;margin:18px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:16px;margin:22px 0}
+.card{background:white;padding:22px;border:1px solid var(--border);
+ border-radius:16px}
+.card .number{font-size:27px;font-weight:800;margin-top:12px}
+.card .symbol{font-size:25px;color:var(--primary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:18px}
+.role-card{background:white;border:1px solid var(--border);
+ border-radius:18px;padding:28px;text-align:center;cursor:pointer}
+.role-card:hover{border-color:var(--primary);transform:translateY(-3px)}
+.role-icon{font-size:42px}
+.form{max-width:470px;margin:25px auto}
+.notice{padding:13px;background:var(--light);color:var(--primary);
+ border-radius:9px;margin:12px 0}
+.notice.good{background:#e8f8f0;color:var(--green)}
+.notice.bad{background:#fff0f1;color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.tag{font-size:12px;padding:6px 10px;border-radius:30px;
+ background:#fff5dd;color:#a46a00}
+.tag.good{background:#e8f8f0;color:var(--green)}
+.tag.bad{background:#fff0f1;color:var(--red)}
+table{width:100%;border-collapse:collapse;min-width:580px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid var(--border)}
+th{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--primary);border-radius:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{border:0;background:white;padding:10px 14px;border-radius:9px}
+.tabs button.active{background:var(--primary);color:white}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{background:white;border-right:1px solid var(--border);padding:22px 15px}
+.sidebar button{display:block;width:100%;text-align:left;background:none;
+ border:0;padding:13px;border-radius:9px;margin:4px 0;color:#555}
+.sidebar button.active,.sidebar button:hover{background:var(--light);color:var(--primary)}
+.content{padding:28px;min-width:0}
+.link{color:var(--primary);font-weight:600;cursor:pointer}
+@media(max-width:700px){
+ .layout{display:block}.sidebar{display:flex;overflow-x:auto;padding:8px}
+ .sidebar button{min-width:max-content;width:auto}
+ .content{padding:15px}.container{padding:14px}
+ header{padding:0 15px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">Smart <span>Allowance</span></div>
+ <button class="secondary" onclick="home()">Home</button>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home">
+ <div class="center">
+  <p class="muted">WELCOME TO YOUR FINANCIAL JOURNEY</p>
+  <h1>Manage Money. Build Better Habits.</h1>
+  <p class="muted">A smarter way for families to manage allowances and savings.</p>
+ </div>
+ <div class="cards">
+  <div class="role-card" onclick="register('Student')">
+   <div class="role-icon">🎓</div><h2>Student</h2>
+   <p class="muted">Manage your allowance and savings.</p>
+   <button class="primary">Continue as Student</button>
+  </div>
+  <div class="role-card" onclick="register('Parent')">
+   <div class="role-icon">👨‍👩‍👧</div><h2>Parent</h2>
+   <p class="muted">Manage your family finances.</p>
+   <button class="primary">Continue as Parent</button>
+  </div>
+ </div>
+ <div class="center">
+  <p class="muted small">Already have an account?</p>
+  <button class="secondary" onclick="loginPage()">Login</button>
+  <p class="muted small">Administrator?</p>
+  <span class="link" onclick="openAdmin()">Admin Login</span>
+ </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register" class="hidden">
+ <div class="panel">
+  <div class="center"><h1 id="regTitle">Create Account</h1>
+  <p class="muted">Complete your information</p></div>
+  <form id="regForm" class="form" onsubmit="submitRegistration(event)">
+   <label>Full Name</label>
+   <input id="regName" required placeholder="Your full name">
+   <label>Phone Number</label>
+   <input id="regPhone" type="tel" inputmode="numeric" maxlength="15"
+    pattern="[0-9]{10,15}" required placeholder="Numbers only"
+    oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+   <div id="parentInfo" class="hidden">
+    <label>Parent Full Name</label>
+    <input id="parentName" placeholder="Parent name">
+    <label>Parent Phone Number</label>
+    <input id="parentPhone" type="tel" inputmode="numeric"
+     maxlength="15" pattern="[0-9]{10,15}" placeholder="Parent phone"
+     oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+   </div>
+   <label>Password</label>
+   <input id="regPassword" type="password" minlength="8" required
+    placeholder="At least 8 characters">
+   <label>Confirm Password</label>
+   <input id="regConfirm" type="password" required placeholder="Confirm password">
+   <button class="primary" style="width:100%">Submit Registration</button>
+  </form>
+  <div id="regMessage"></div>
+  <p class="center">Already registered? <span class="link" onclick="loginPage()">Login</span></p>
+  <p class="center"><span class="link" onclick="home()">Back</span></p>
+ </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+ <div class="panel">
+  <h1 class="center">Welcome Back</h1>
+  <form class="form" onsubmit="doLogin(event)">
+   <label>Phone Number</label>
+   <input id="loginPhone" type="tel" inputmode="numeric"
+    pattern="[0-9]{10,15}" required placeholder="Phone number"
+    oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+   <label>Password</label>
+   <input id="loginPass" type="password" required placeholder="Password">
+   <button class="primary" style="width:100%">Login</button>
+  </form>
+  <div id="loginMessage"></div>
+  <p class="center"><span class="link" onclick="home()">Back</span></p>
+ </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="hidden">
+ <div class="panel">
+  <h1 class="center">Private Admin Access</h1>
+  <p class="muted center">Restricted administrator sign-in</p>
+  <form class="form" onsubmit="adminLogin(event)">
+   <label>Admin ID (numbers only)</label>
+   <input id="adminId" inputmode="numeric" pattern="[0-9]+"
+    oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+   <label>Password</label>
+   <input id="adminPassword" type="password" required>
+   <label>Verification PIN</label>
+   <input id="adminPin" inputmode="numeric" pattern="[0-9]{6}"
+    maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+   <button class="primary" style="width:100%">Secure Login</button>
+  </form>
+  <div id="adminMessage"></div>
+  <p class="center"><span class="link" onclick="home()">Back</span></p>
+ </div>
+</section>
+
+<!-- USER APP -->
+<section id="app" class="hidden" style="max-width:none;margin:-35px -20px">
+ <div class="layout">
+  <aside class="sidebar">
+   <h3 style="color:var(--primary)">Smart Allowance</h3>
+   <div id="navigation"></div>
+   <button onclick="logout()">↪ Logout</button>
+  </aside>
+  <div class="content">
+   <div class="row">
+    <div><p class="muted small" id="roleLabel"></p>
+     <h1 id="welcomeName">Welcome</h1></div>
+    <span class="tag good">Active Account</span>
+   </div>
+   <div id="pageContent"></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let accounts=JSON.parse(localStorage.getItem("sa_accounts")||"[]");
+let transactions=JSON.parse(localStorage.getItem("sa_transactions")||"[]");
+let goals=JSON.parse(localStorage.getItem("sa_goals")||"[]");
+let notices=JSON.parse(localStorage.getItem("sa_notices")||"[]");
+let current=null,regRole="",currentPage="Overview";
+
+function save(){
+ localStorage.setItem("sa_accounts",JSON.stringify(accounts));
+ localStorage.setItem("sa_transactions",JSON.stringify(transactions));
+ localStorage.setItem("sa_goals",JSON.stringify(goals));
+ localStorage.setItem("sa_notices",JSON.stringify(notices));
+}
+function hideAll(){
+ ["home","register","login","adminLogin","app"].forEach(id=>$(id).classList.add("hidden"));
+}
+function home(){hideAll();$("home").classList.remove("hidden")}
+function register(role){
+ regRole=role;hideAll();$("register").classList.remove("hidden");
+ $("regTitle").textContent=role+" Registration";
+ $("parentInfo").classList.toggle("hidden",role!=="Student");
+ $("regMessage").innerHTML="";$("regForm").reset();
+}
+function loginPage(){hideAll();$("login").classList.remove("hidden");$("loginMessage").innerHTML=""}
+function showReg(msg,good=false){
+ $("regMessage").innerHTML=`<div class="notice ${good?"good":"bad"}">${msg}</div>`;
+}
+function submitRegistration(e){
+ e.preventDefault();
+ let name=$("regName").value.trim(),phone=$("regPhone").value;
+ let password=$("regPassword").value;
+ if(password!==$("regConfirm").value)return showReg("Passwords do not match.");
+ if(!/^[0-9]{10,15}$/.test(phone))return showReg("Enter a valid phone number.");
+ if(accounts.some(a=>a.phone===phone))return showReg("Phone number already registered.");
+ let pName=$("parentName").value.trim(),pPhone=$("parentPhone").value;
+ if(regRole==="Student"&&(!pName||!/^[0-9]{10,15}$/.test(pPhone)))
+  return showReg("Enter the parent's name and valid phone number.");
+ accounts.push({
+  id:Date.now(),name,phone,password,role:regRole,
+  parentName:regRole==="Student"?pName:"",
+  parentPhone:regRole==="Student"?pPhone:"",
+  status:"Pending",balance:0,allowance:0,limit:0
+ });
+ save();$("regForm").reset();
+ showReg("Your registration has been sent to the administrator for approval.",true);
+}
+function doLogin(e){
+ e.preventDefault();
+ let phone=$("loginPhone").value,pass=$("loginPass").value;
+ let u=accounts.find(a=>a.phone===phone&&a.password===pass);
+ if(!u)return $("loginMessage").innerHTML='<div class="notice bad">Incorrect phone number or password.</div>';
+ if(u.status==="Pending")return $("loginMessage").innerHTML='<div class="notice">Your account is waiting for administrator approval. Please try again after the admin approves it.</div>';
+ if(u.status==="Rejected")return $("loginMessage").innerHTML='<div class="notice bad">Your registration was rejected. Please contact the administrator.</div>';
+ if(u.status!=="Approved")return $("loginMessage").innerHTML='<div class="notice bad">This account cannot sign in.</div>';
+ current=u;openApp();
+}
+
+/* PRIVATE ADMIN SETUP
+   First use: Ctrl + Shift + A, then create your own numeric ID,
+   password and six-digit PIN. This is a local demo, not production security.
+*/
+function openAdmin(){
+ hideAll();$("adminLogin").classList.remove("hidden");
+ $("adminMessage").innerHTML="";
+ if(!localStorage.getItem("sa_admin")){
+  $("adminMessage").innerHTML='<div class="notice">First-time setup: create your private administrator credentials below.</div>';
+  $("adminPassword").placeholder="Create your admin password";
+ }
+}
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="a")openAdmin();
+});
+function adminLogin(e){
+ e.preventDefault();
+ let id=$("adminId").value,pass=$("adminPassword").value,pin=$("adminPin").value;
+ let saved=localStorage.getItem("sa_admin");
+ if(!saved){
+  if(!/^[0-9]{6,15}$/.test(id)||pass.length<8||!/^[0-9]{6}$/.test(pin))
+   return $("adminMessage").innerHTML='<div class="notice bad">Use a numeric ID, password of 8+ characters and a 6-digit PIN.</div>';
+  localStorage.setItem("sa_admin",JSON.stringify({id,pass,pin}));
+  saved=localStorage.getItem("sa_admin");
+  $("adminMessage").innerHTML='<div class="notice good">Admin credentials created. Sign in again.</div>';
+  $("adminPassword").value="";$("adminPin").value="";
+  return;
+ }
+ let a=JSON.parse(saved);
+ if(id!==a.id||pass!==a.pass||pin!==a.pin)
+  return $("adminMessage").innerHTML='<div class="notice bad">Access denied. Check your credentials.</div>';
+ current={role:"Admin",name:"Administrator"};
+ openApp();
+}
+function logout(){current=null;home()}
+function openApp(){
+ hideAll();$("app").classList.remove("hidden");
+ $("welcomeName").textContent="Welcome, "+current.name;
+ $("roleLabel").textContent=current.role+" DASHBOARD";
+ currentPage="Overview";renderNav();renderPage();
+}
+function renderNav(){
+ let items=current.role==="Admin"
+ ?["Overview","Requests","All Accounts","Transactions"]
+ :current.role==="Parent"
+ ?["Overview","My Children","Allowance & Limits","Transactions","Notifications","Reports","Financial Tips"]
+ :["Overview","My Expenses","Savings Goals","Financial Learning","My Reports"];
+ $("navigation").innerHTML=items.map(x=>
+  `<button class="${x===currentPage?"active":""}" onclick="goPage('${x}')">${navIcon(x)} ${x}</button>`
+ ).join("");
+}
+function navIcon(x){
+ return ({Overview:"⌂",Requests:"✓","All Accounts":"♙","My Children":"♧",
+ "Allowance & Limits":"$","Transactions":"↔",Notifications:"♢",
+ Reports:"▥","My Expenses":"−","Savings Goals":"☆",
+ "Financial Learning":"✧","My Reports":"▤","Financial Tips":"✦"})[x]||"•";
+}
+function goPage(p){currentPage=p;renderNav();renderPage()}
+function money(n){return "EGP "+Number(n||0).toLocaleString("en-US")}
+function myKids(){
+ return accounts.filter(a=>a.role==="Student"&&a.status==="Approved"&&
+ a.parentPhone===current.phone);
+}
+function myTransactions(){
+ return transactions.filter(t=>current.role==="Admin"||t.studentPhone===current.phone||
+ (current.role==="Parent"&&myKids().some(k=>k.phone===t.studentPhone)));
+}
+function renderPage(){
+ let html="";
+ if(current.role==="Admin")html=adminPage();
+ else if(current.role==="Parent")html=parentPage();
+ else html=studentPage();
+ $("pageContent").innerHTML=html;
+}
+function card(title,value,icon){
+ return `<div class="card"><div class="symbol">${icon}</div>
+ <p class="muted">${title}</p><div class="number">${value}</div></div>`;
+}
+function table(rows,heads){
+ return `<div class="table-wrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows||'<tr><td colspan="6">No records found.</td></tr>'}</tbody></table></div>`;
+}
+function adminPage(){
+ let pending=accounts.filter(a=>a.status==="Pending");
+ let approved=accounts.filter(a=>a.status==="Approved");
+ if(currentPage==="Overview")return `
+ <div class="cards">
+ ${card("Total Accounts",accounts.length,"♙")}
+ ${card("Pending Requests",pending.length,"◷")}
+ ${card("Approved Accounts",approved.length,"✓")}
+ ${card("Transactions",transactions.length,"↔")}
+ </div>
+ <div class="panel"><h2>Recent Registration Requests</h2>${requestTable(pending.slice(0,5))}</div>`;
+ if(currentPage==="Requests")return `<div class="panel"><h2>Registration Requests</h2>${requestTable(pending)}</div>`;
+ if(currentPage==="All Accounts")return `<div class="panel"><h2>All Accounts</h2>${table(accounts.map(a=>`<tr><td>${safe(a.name)}</td><td>${safe(a.phone)}</td><td>${a.role}</td><td>${a.status}</td></tr>`).join(""),["Name","Phone","Role","Status"])}</div>`;
+ return `<div class="panel"><h2>All Transactions</h2>${transactionTable(transactions)}</div>`;
+}
+function requestTable(list){
+ return table(list.map(a=>`<tr>
+ <td>${safe(a.name)}</td><td>${safe(a.phone)}</td><td>${a.role}</td>
+ <td>${a.role==="Student"?safe(a.parentName)+"<br>"+safe(a.parentPhone):"—"}</td>
+ <td><button class="success" onclick="approve(${a.id})">Approve</button>
+ <button class="danger" onclick="reject(${a.id})">Reject</button></td></tr>`).join(""),
+ ["Name","Phone","Role","Parent details","Decision"]);
+}
+function approve(id){
+ let a=accounts.find(x=>x.id===id);if(!a)return;
+ a.status="Approved";notices.unshift("Your account request was approved: "+a.name);
+ save();renderPage();renderNav();
+}
+function reject(id){
+ let a=accounts.find(x=>x.id===id);if(!a)return;
+ a.status="Rejected";save();renderPage();renderNav();
+}
+function parentPage(){
+ let kids=myKids(),total=kids.reduce((s,k)=>s+k.balance,0);
+ if(currentPage==="Overview")return `
+ <div class="cards">${card("My Children",kids.length,"♧")}
+ ${card("Combined Balance",money(total),"$")}
+ ${card("Recent Transactions",myTransactions().length,"↔")}</div>
+ <div class="panel"><h2>My Children</h2>${kids.map(k=>`
+ <div class="row"><div><b>${safe(k.name)}</b><p class="muted small">${safe(k.phone)}</p></div>
+ <div><b>${money(k.balance)}</b><p class="muted small">Available balance</p></div></div>`).join("")||"No approved children linked yet."}</div>
+ <div class="panel"><h2>Recent Activity</h2>${transactionTable(myTransactions().slice(-5).reverse())}</div>`;
+ if(currentPage==="My Children")return `
+ <div class="panel"><h2>My Children</h2>
+ ${kids.map(k=>`<div class="row"><div><b>${safe(k.name)}</b><p class="muted small">${safe(k.phone)}</p></div>
+ <span class="tag good">${money(k.balance)}</span></div>`).join("")||"No children linked."}</div>`;
+ if(currentPage==="Allowance & Limits")return `
+ <div class="panel"><h2>Manage Allowance</h2>
+ <p class="muted">Set allowance and spending limit for each child.</p>
+ ${kids.map(k=>`<div class="panel"><b>${safe(k.name)}</b>
+ <form onsubmit="setAllowance(event,${k.id})">
+ <label>Allowance amount (EGP)</label><input id="allow-${k.id}" type="number" min="0" value="${k.allowance}">
+ <label>Spending limit (EGP)</label><input id="limit-${k.id}" type="number" min="0" value="${k.limit}">
+ <button class="primary">Save settings</button>
+ </form>
+ <form onsubmit="sendAllowance(event,${k.id})">
+ <label>Add money to balance (EGP)</label><input id="add-${k.id}" type="number" min="1" required>
+ <button class="secondary">Add Allowance</button></form></div>`).join("")||"No approved children."}</div>`;
+ if(currentPage==="Transactions")return `<div class="panel"><h2>Family Transactions</h2>${transactionTable(myTransactions().slice().reverse())}</div>`;
+ if(currentPage==="Notifications")return `<div class="panel"><h2>Notifications</h2>${notices.map(n=>`<div class="notice">${safe(n)}</div>`).join("")||"No notifications yet."}</div>`;
+ if(currentPage==="Reports")return `<div class="panel"><h2>Family Spending Report</h2>${kids.map(k=>{
+ let spent=transactions.filter(t=>t.studentPhone===k.phone).reduce((s,t)=>s+t.amount,0);
+ return `<div class="row"><b>${safe(k.name)}</b><span>${money(spent)} spent</span></div>`}).join("")}</div>`;
+ return learningPage();
+}
+function setAllowance(e,id){
+ e.preventDefault();let k=accounts.find(a=>a.id===id);
+ k.allowance=Number($("allow-"+id).value);
+ k.limit=Number($("limit-"+id).value);save();
+ notices.unshift("Allowance settings updated for "+k.name);
+ renderPage();
+}
+function sendAllowance(e,id){
+ e.preventDefault();let k=accounts.find(a=>a.id===id);
+ let amount=Number($("add-"+id).value);
+ if(amount<=0)return;
+ k.balance+=amount;
+ transactions.push({id:Date.now(),studentPhone:k.phone,studentName:k.name,
+ title:"Allowance received",amount,type:"Allowance",date:new Date().toLocaleString()});
+ notices.unshift("Allowance added for "+k.name+": "+money(amount));
+ save();renderPage();
+}
+function studentPage(){
+ let mine=transactions.filter(t=>t.studentPhone===current.phone);
+ if(currentPage==="Overview")return `
+ <div class="cards">${card("Available Balance",money(current.balance),"$")}
+ ${card("My Expenses",mine.filter(t=>t.type==="Expense").length,"↘")}
+ ${card("Savings Goals",goals.filter(g=>g.phone===current.phone).length,"☆")}</div>
+ <div class="panel"><h2>Quick Expense Entry</h2>${expenseForm()}</div>
+ <div class="panel"><h2>Recent Transactions</h2>${transactionTable(mine.slice(-5).reverse())}</div>`;
+ if(currentPage==="My Expenses")return `
+ <div class="panel"><h2>Record an Expense</h2>${expenseForm()}</div>
+ <div class="panel"><h2>Expense History</h2>${transactionTable(mine.slice().reverse())}</div>`;
+ if(currentPage==="Savings Goals")return savingsPage();
+ if(currentPage==="Financial Learning")return learningPage();
+ return `<div class="panel"><h2>My Financial Report</h2>
+ ${card("Total Spent",money(mine.filter(t=>t.type==="Expense").reduce((s,t)=>s+t.amount,0)),"↘")}
+ ${transactionTable(mine.slice().reverse())}</div>`;
+}
+function expenseForm(){
+ return `<form onsubmit="addExpense(event)">
+ <label>What did you spend money on?</label>
+ <input id="expenseTitle" placeholder="Example: Books, lunch, transport" required>
+ <label>Amount (EGP)</label><input id="expenseAmount" type="number" min="1" required>
+ <button class="primary">Save Expense</button></form>`;
+}
+function addExpense(e){
+ e.preventDefault();
+ let title=$("expenseTitle").value.trim(),amount=Number($("expenseAmount").value);
+ let a=accounts.find(x=>x.id===current.id);
+ if(amount<=0||amount>a.balance)return alert("Not enough balance.");
+ if(a.limit>0){
+  let spent=transactions.filter(t=>t.studentPhone===a.phone&&t.type==="Expense")
+   .reduce((s,t)=>s+t.amount,0);
+  if(spent+amount>a.limit)return alert("This expense exceeds the spending limit set by your parent.");
+ }
+ a.balance-=amount;
+ transactions.push({id:Date.now(),studentPhone:a.phone,studentName:a.name,
+ title,amount,type:"Expense",date:new Date().toLocaleString()});
+ notices.unshift(a.name+" recorded an expense of "+money(amount)+": "+title);
+ save();current=a;renderPage();
+}
+function transactionTable(list){
+ return table(list.map(t=>`<tr><td>${safe(t.date||"")}</td>
+ <td>${safe(t.studentName||"")}</td><td>${safe(t.title)}</td>
+ <td>${t.type==="Expense"?"−":"+"}${money(t.amount)}</td>
+ <td><span class="tag ${t.type==="Expense"?"bad":"good"}">${t.type}</span></td></tr>`).join(""),
+ ["Date","Student","Description","Amount","Type"]);
+}
+function savingsPage(){
+ let mine=goals.filter(g=>g.phone===current.phone);
+ return `<div class="panel"><h2>Create a Savings Goal</h2>
+ <form onsubmit="addGoal(event)">
+ <label>Goal name</label><input id="goalName" required placeholder="Example: New bicycle">
+ <label>Target amount (EGP)</label><input id="goalTarget" type="number" min="1" required>
+ <button class="primary">Create Goal</button></form></div>
+ <div class="grid2">${mine.map(g=>`<div class="panel"><h3>${safe(g.name)}</h3>
+ <p>${money(g.saved)} / ${money(g.target)}</p>
+ <div class="progress"><div style="width:${Math.min(100,g.saved/g.target*100)}%"></div></div>
+ <form onsubmit="addSavings(event,${g.id})">
+ <input id="save-${g.id}" type="number" min="1" placeholder="Amount to save" required>
+ <button class="secondary">Add Savings</button></form></div>`).join("")||"No savings goals yet."}</div>`;
+}
+function addGoal(e){
+ e.preventDefault();goals.push({id:Date.now(),phone:current.phone,
+ name:$("goalName").value.trim(),target:Number($("goalTarget").value),saved:0});
+ save();renderPage();
+}
+function addSavings(e,id){
+ e.preventDefault();let g=goals.find(x=>x.id===id);
+ let amount=Number($("save-"+id).value);
+ let a=accounts.find(x=>x.id===current.id);
+ if(amount<=0||amount>a.balance)return alert("Not enough balance.");
+ a.balance-=amount;g.saved+=amount;
+ transactions.push({id:Date.now(),studentPhone:a.phone,studentName:a.name,
+ title:"Savings: "+g.name,amount,type:"Savings",date:new Date().toLocaleString()});
+ save();current=a;renderPage();
+}
+function learningPage(){
+ let lessons=[
+ ["Needs vs Wants","Learn the difference between things you need and things you want."],
+ ["Build a Budget","Plan how to use your allowance before spending it."],
+ ["Save for a Goal","Set a goal and save small amounts regularly."],
+ ["Smart Spending","Compare choices and think before buying."]
+ ];
+ return `<div class="grid2">${lessons.map((l,i)=>`<div class="panel">
+ <div class="symbol">0${i+1}</div><h2>${l[0]}</h2>
+ <p class="muted">${l[1]}</p><span class="tag good">Financial Learning</span>
+ </div>`).join("")}</div>`;
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
+ ">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+home();
+</script>
+</body>
+</html>
+
